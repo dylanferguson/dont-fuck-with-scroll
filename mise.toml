@@ -1,0 +1,22 @@
+[tools]
+bun = "latest"
+
+[tasks.build]
+description = "Build extension packages for Chrome, Firefox, and Safari"
+run = "bun scripts/build.ts"
+
+[tasks."build:chrome"]
+description = "Build extension package for Chrome / Chromium"
+run = "bun scripts/build.ts --target chrome"
+
+[tasks."build:firefox"]
+description = "Build extension package for Firefox"
+run = "bun scripts/build.ts --target firefox"
+
+[tasks."build:safari"]
+description = "Build extension package for Safari"
+run = "bun scripts/build.ts --target safari"
+
+[tasks.clean]
+description = "Remove build artifacts"
+run = "rm -rf dist"

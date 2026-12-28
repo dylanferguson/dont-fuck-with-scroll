@@ -17,12 +17,13 @@ A lightweight, zero-dependency, multi-browser WebExtension (Chrome, Edge, Brave,
 
 ## Building
 
-Requires Python 3 (no npm packages required):
+Uses [mise](https://mise.jdx.dev/) + [Bun](https://bun.sh/) with zero `node_modules` required:
 
 ```bash
-python3 scripts/build.py
-# or via npm
-npm run build
+mise install
+bun run build
+# or via mise tasks
+mise run build
 ```
 
 This generates unpacked builds and `.zip` packages in `dist/`:
