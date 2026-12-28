@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.png" alt="Don't Fuck With Scroll" width="100%" />
+  <img src="assets/banner.png" alt="Don't Fuck With Scroll" width="100%" />
 </p>
 
 Multi-browser extension (Chrome, Firefox, Safari) that kills scroll jacking and restores native browser scrolling.
