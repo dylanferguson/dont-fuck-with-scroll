@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/header.png" alt="Don't Fuck With Scroll — Native browser scrolling for Chrome, Firefox, and Safari" width="100%" />
+</p>
+
 # Don't Fuck With Scroll
 
 A lightweight, zero-dependency, multi-browser WebExtension (Chrome, Edge, Brave, Arc, Firefox, Safari) that disables scroll jacking and restores native browser scrolling.
