@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Don't Fuck With Scroll</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon-32.png" alt="" class="brand-icon" width="24" height="24" />
+          <div>
+            <h1 class="title">Don't Fuck With Scroll</h1>
+            <p class="subtitle" id="status-subtitle">Native scrolling protected</p>
+          </div>
+        </div>
+        <label class="switch" aria-label="Toggle extension globally">
+          <input type="checkbox" id="toggle-global" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="site-card" id="site-card">
+        <div class="site-row">
+          <div class="site-meta">
+            <span class="site-label">Current site</span>
+            <strong class="site-host" id="current-host">—</strong>
+          </div>
+          <button type="button" class="btn-site" id="btn-toggle-site">Enabled</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box stat-total">
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Hijacks blocked</span>
+          </div>
+          <div class="stat-breakdown">
+            <div class="stat-pill"><span>Wheel</span><strong id="stat-wheel">0</strong></div>
+            <div class="stat-pill"><span>Script</span><strong id="stat-programmatic">0</strong></div>
+            <div class="stat-pill"><span>CSS</span><strong id="stat-css">0</strong></div>
+            <div class="stat-pill"><span>Keys</span><strong id="stat-keyboard">0</strong></div>
+          </div>
+        </div>
+
+        <div class="reload-banner hidden" id="reload-banner">
+          <span>Reload tab for full effect on already-attached listeners.</span>
+          <button type="button" class="btn-reload" id="btn-reload">Reload</button>
+        </div>
+      </section>
+
+      <section class="rules">
+        <h2 class="section-heading">Protections</h2>
+
+        <label class="rule-row">
+          <div class="rule-text">
+            <span class="rule-title">Wheel &amp; trackpad</span>
+            <span class="rule-desc">Force passive wheel listeners &amp; block preventDefault()</span>
+          </div>
+          <span class="switch switch-sm">
+            <input type="checkbox" id="opt-wheel" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="rule-row">
+          <div class="rule-text">
+            <span class="rule-title">Programmatic scroll fights</span>
+            <span class="rule-desc">Stop rAF smooth-scroll loops from overriding wheel</span>
+          </div>
+          <span class="switch switch-sm">
+            <input type="checkbox" id="opt-programmatic" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="rule-row">
+          <div class="rule-text">
+            <span class="rule-title">CSS smooth &amp; scroll-snap</span>
+            <span class="rule-desc">Neutralize scroll-behavior: smooth &amp; scroll-snap-type</span>
+          </div>
+          <span class="switch switch-sm">
+            <input type="checkbox" id="opt-css" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="rule-row">
+          <div class="rule-text">
+            <span class="rule-title">Keyboard scrolling</span>
+            <span class="rule-desc">Protect Space, PageUp/Down, Home/End, Arrow keys</span>
+          </div>
+          <span class="switch switch-sm">
+            <input type="checkbox" id="opt-keyboard" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="rule-row">
+          <div class="rule-text">
+            <span class="rule-title">Respect canvases &amp; maps</span>
+            <span class="rule-desc">Allow zoom/pan on Maps, Figma, WebGL, &amp; Ctrl+wheel</span>
+          </div>
+          <span class="switch switch-sm">
+            <input type="checkbox" id="opt-interactive" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </section>
+
+      <details class="allowlist-drawer" id="allowlist-drawer">
+        <summary class="drawer-summary">
+          <span>Allowlisted sites (<span id="allowlist-count">0</span>)</span>
+        </summary>
+        <div class="allowlist-body" id="allowlist-body"></div>
+      </details>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

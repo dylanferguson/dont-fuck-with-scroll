@@ -1,0 +1,14 @@
+{
+  "name": "dont-fuck-with-scroll",
+  "version": "1.0.0",
+  "description": "Multi-browser extension that disables scroll jacking and restores native browser scrolling.",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "build:chrome": "python3 scripts/build.py --target chrome",
+    "build:firefox": "python3 scripts/build.py --target firefox",
+    "build:safari": "python3 scripts/build.py --target safari",
+    "clean": "rm -rf dist"
+  },
+  "license": "MIT"
+}

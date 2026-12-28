@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scroll-Jacking Torture Test — Don't Fuck With Scroll</title>
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-snap-type: y mandatory;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #0f1014;
+        color: #f4f4f5;
+      }
+      .banner {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 999;
+        background: #181a20;
+        border: 1px solid #2a2e39;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 13px;
+        max-width: 300px;
+      }
+      .banner h2 {
+        margin: 0 0 6px;
+        font-size: 14px;
+        color: #ef4444;
+      }
+      .banner p {
+        margin: 4px 0;
+        color: #a1a1aa;
+      }
+      section {
+        min-height: 100vh;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        border-bottom: 1px solid #22252e;
+        text-align: center;
+      }
+      section:nth-child(even) {
+        background: #14161c;
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 12px;
+      }
+      .desc {
+        max-width: 560px;
+        color: #a1a1aa;
+        line-height: 1.6;
+      }
+      canvas {
+        margin-top: 20px;
+        border: 2px solid #ef4444;
+        border-radius: 10px;
+        background: #090a0d;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(239, 68, 68, 0.16);
+        color: #ef4444;
+        font-weight: 600;
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner">
+      <h2>Scroll-Jacking Torture Test</h2>
+      <p>Without the extension, this page blocks wheel scrolling, fights you with <code>scrollTo</code>, traps <code>Space</code>/<code>ArrowDown</code>, and enforces <code>scroll-snap-type: y mandatory</code>.</p>
+      <p>Wheel hijack attempts: <strong id="attempts">0</strong></p>
+      <p>Canvas zoom value: <strong id="canvas-zoom">1.00x</strong></p>
+    </div>
+
+    <section>
+      <span class="badge">TEST 1 — WHEEL PREVENTDEFAULT + SCROLL-SNAP</span>
+      <h1>Try scrolling down normally</h1>
+      <p class="desc">
+        This page attaches a non-passive <code>wheel</code> listener that calls <code>e.preventDefault()</code>
+        and tries to hijack your scroll with <code>window.scrollTo</code>. With <strong>Don't Fuck With Scroll</strong>
+        enabled, scrolling should feel completely native and the extension badge should start counting blocked hijacks.
+      </p>
+    </section>
+
+    <section>
+      <span class="badge">TEST 2 — KEYBOARD HIJACKING</span>
+      <h1>Try Space, PageDown, and ArrowDown</h1>
+      <p class="desc">
+        This page tries to call <code>e.preventDefault()</code> on all navigation keys. With keyboard protection
+        enabled, you can still scroll effortlessly with the keyboard.
+      </p>
+    </section>
+
+    <section>
+      <span class="badge">TEST 3 — INTERACTIVE CANVAS EXCEPTION</span>
+      <h1>Scroll over this canvas</h1>
+      <p class="desc">
+        When "Respect canvases &amp; maps" is enabled, scrolling directly over this <code>&lt;canvas&gt;</code>
+        should still let the widget zoom without scrolling the page.
+      </p>
+      <canvas id="map-canvas" width="380" height="220"></canvas>
+    </section>
+
+    <section>
+      <span class="badge">TEST 4 — MADE IT TO THE BOTTOM</span>
+      <h1>Native scroll wins.</h1>
+      <p class="desc">If you scrolled smoothly down here without fighting the page, the extension is doing its job.</p>
+    </section>
+
+    <script>
+      let hijackAttempts = 0;
+      const attemptsEl = document.getElementById('attempts');
+
+      // 1. Aggressive non-passive wheel hijack + programmatic scroll fight
+      window.addEventListener(
+        'wheel',
+        (e) => {
+          if (e.target && e.target.id === 'map-canvas') return;
+          hijackAttempts += 1;
+          attemptsEl.textContent = String(hijackAttempts);
+          e.preventDefault();
+          // Simulate a broken smooth-scroll script trying to yank scroll position
+          window.scrollTo({ top: window.scrollY + (e.deltaY > 0 ? 5 : -5), behavior: 'smooth' });
+        },
+        { passive: false }
+      );
+
+      // 2. Keyboard hijack
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' '].includes(e.key)) {
+          e.preventDefault();
+        }
+      });
+
+      // 3. Legitimate canvas zoom widget
+      const canvas = document.getElementById('map-canvas');
+      const ctx = canvas.getContext('2d');
+      const zoomEl = document.getElementById('canvas-zoom');
+      let zoom = 1;
+
+      function drawCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#2a2e39';
+        const step = 24 * zoom;
+        for (let x = 0; x < canvas.width; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+          ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvas.width, y);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#f4f4f5';
+        ctx.font = 'bold 16px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`Canvas Zoom: ${zoom.toFixed(2)}x`, canvas.width / 2, canvas.height / 2);
+      }
+
+      canvas.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          zoom = Math.min(4, Math.max(0.4, zoom + (e.deltaY < 0 ? 0.1 : -0.1)));
+          zoomEl.textContent = `${zoom.toFixed(2)}x`;
+          drawCanvas();
+        },
+        { passive: false }
+      );
+
+      drawCanvas();
+    </script>
+  </body>
+</html>
